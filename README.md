@@ -8,8 +8,23 @@ Built and maintained by [lMustfa](https://github.com/lMustfa).
 
 ---
 
+## Run it (no installation)
+
+**You only need one file.**
+
+1. Download **[LocalKit.html](LocalKit.html)** from this repository (or from the ZIP).
+2. Double-click it. It opens in your default browser.
+3. Start using it. That is the whole setup.
+
+`LocalKit.html` is a self-contained app: the styles, the PDF engine and all the logic are inside that one file. It does not need Git, Node.js, Python, a server, an internet connection, or an account. You can email it to a colleague, put it on a USB stick, or keep it on your desktop.
+
+> **Want the source instead?** See [Getting started](#getting-started) below.
+
+---
+
 ## Table of contents
 
+- [Run it (no installation)](#run-it-no-installation)
 - [Why local-first](#why-local-first)
 - [Features](#features)
 - [Getting started](#getting-started)
@@ -74,7 +89,9 @@ So the file is read from disk, processed in the tab, and written back to disk. I
 
 ---
 
-## Getting started
+## Getting started (for developers)
+
+Most people should just open `LocalKit.html`. The instructions below are only for people who want to read or change the source.
 
 There is no build step, no package manager, and no Node.js requirement.
 
@@ -83,9 +100,24 @@ git clone https://github.com/lMustfa/localkit.git
 cd localkit
 ```
 
-Then open `index.html` in your browser — double-clicking the file is enough.
+Then open `index.html` in your browser — double-clicking the file is enough. The source layout is split into readable files:
 
-If you prefer a local server:
+```
+index.html        markup and the three tool panels
+style.css         all styling, no framework
+app.js            all behaviour, one IIFE, three modules
+pdf-lib.min.js    PDF engine, bundled for offline use
+logo.svg          favicon
+ARCHITECTURE.md   deep dive into the code
+```
+
+`LocalKit.html` is the same app with those files inlined into a single portable file. If you change the source, regenerate it with:
+
+```bash
+python build.py
+```
+
+If you prefer a local server while developing:
 
 ```bash
 python -m http.server 8080

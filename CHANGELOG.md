@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `LocalKit.html`: a self-contained portable build that runs by double-clicking, with no server or installation
+- `build.py`: standard-library script that regenerates the single-file build from the source files
+
 ### Planned
 
 - PDF compression by rasterizing pages at a lower DPI

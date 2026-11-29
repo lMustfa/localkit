@@ -24,7 +24,14 @@ LocalKit is intentionally small. This document explains how it is put together, 
 └─────────────────────────────────────────────────────┘
 ```
 
-There is no server and no build step. `index.html` loads two classic scripts, in order, and that is the entire dependency graph.
+There is no server and no traditional build step. `index.html` loads two classic scripts, in order, and that is the entire dependency graph.
+
+## Two ways to run the same app
+
+- `index.html` — the readable source layout, useful for contributors.
+- `LocalKit.html` — the same app with CSS, JavaScript and the favicon inlined into one portable file. End users only need this file; double-clicking it is enough.
+
+`build.py` generates `LocalKit.html` from the source files using only the Python standard library. It is a text inliner, not a bundler or transpiler: the code inside is the same code you can read in `app.js`.
 
 ## Why no framework
 
