@@ -1,0 +1,27 @@
+{
+  "name": "localkit",
+  "version": "0.1.0",
+  "description": "Browser-based image and PDF tools that never upload your files.",
+  "author": "lMustfa",
+  "license": "MIT",
+  "homepage": "https://github.com/lMustfa/localkit",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lMustfa/localkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lMustfa/localkit/issues"
+  },
+  "keywords": [
+    "privacy",
+    "pdf",
+    "image-compression",
+    "local-first",
+    "no-upload",
+    "merge-pdf",
+    "browser"
+  ],
+  "scripts": {
+    "start": "python -m http.server 8080"
+  }
+}

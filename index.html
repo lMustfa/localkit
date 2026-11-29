@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalKit — your files stay on your device</title>
+<meta name="description" content="Compress images, merge and split PDFs, turn images into PDFs. Everything runs in your browser. No upload, no tracking, no limits.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">LK</div>
+    <div>
+      <h1>LocalKit</h1>
+      <p class="tag">Compress images, merge PDFs. Nothing leaves your device.</p>
+    </div>
+  </div>
+  <div class="badge"><span class="dot"></span> 100% local · no upload</div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="images" role="tab">Images</button>
+  <button class="tab" data-tab="pdf" role="tab">PDF</button>
+  <button class="tab" data-tab="img2pdf" role="tab">Images → PDF</button>
+</nav>
+
+<main>
+
+  <!-- IMAGES -->
+  <section class="panel active" id="tab-images">
+    <div class="drop" id="imgDrop" tabindex="0">
+      <input type="file" id="imgInput" accept="image/*" multiple hidden>
+      <div class="drop-icon">↓</div>
+      <p class="big">Drop images here</p>
+      <p class="muted">or click to choose · JPG, PNG, WebP, GIF</p>
+    </div>
+
+    <div class="controls">
+      <label class="ctl">
+        <span>Quality <b id="qualityVal">80</b></span>
+        <input type="range" id="quality" min="30" max="100" value="80">
+      </label>
+      <label class="ctl">
+        <span>Max width (px)</span>
+        <input type="number" id="maxWidth" value="1920" min="0" step="100">
+      </label>
+      <label class="ctl">
+        <span>Format</span>
+        <select id="format">
+          <option value="auto">Keep original</option>
+          <option value="image/jpeg">JPEG</option>
+          <option value="image/webp">WebP</option>
+          <option value="image/png">PNG</option>
+        </select>
+      </label>
+      <button class="primary" id="imgRun" disabled>Compress</button>
+    </div>
+
+    <ul class="list" id="imgList"></ul>
+  </section>
+
+  <!-- PDF -->
+  <section class="panel" id="tab-pdf">
+    <div class="drop" id="pdfDrop" tabindex="0">
+      <input type="file" id="pdfInput" accept="application/pdf" multiple hidden>
+      <div class="drop-icon">↓</div>
+      <p class="big">Drop PDFs here</p>
+      <p class="muted">or click to choose · merge them in any order</p>
+    </div>
+
+    <div class="controls">
+      <button class="primary" id="pdfMerge" disabled>Merge PDFs</button>
+      <span class="muted" id="pdfHint">Add at least 2 PDFs to merge</span>
+    </div>
+
+    <ul class="list" id="pdfList"></ul>
+
+    <div class="subcard">
+      <h2>Extract pages</h2>
+      <p class="muted">Pick one PDF above, then type a page range.</p>
+      <div class="controls">
+        <label class="ctl">
+          <span>File</span>
+          <select id="splitFile"></select>
+        </label>
+        <label class="ctl">
+          <span>Pages</span>
+          <input type="text" id="pageRange" placeholder="e.g. 1-3, 7, 10-12">
+        </label>
+        <button id="pdfSplit" disabled>Extract</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGES TO PDF -->
+  <section class="panel" id="tab-img2pdf">
+    <div class="drop" id="i2pDrop" tabindex="0">
+      <input type="file" id="i2pInput" accept="image/*" multiple hidden>
+      <div class="drop-icon">↓</div>
+      <p class="big">Drop images here</p>
+      <p class="muted">one PDF, one page per image, in the order below</p>
+    </div>
+
+    <div class="controls">
+      <label class="ctl">
+        <span>Page size</span>
+        <select id="pageSize">
+          <option value="fit">Fit to image</option>
+          <option value="a4">A4 (595 × 842)</option>
+          <option value="letter">Letter (612 × 792)</option>
+        </select>
+      </label>
+      <button class="primary" id="i2pRun" disabled>Create PDF</button>
+    </div>
+
+    <ul class="list" id="i2pList"></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>LocalKit runs entirely in your browser. Files are read with the File API and never sent anywhere.</p>
+  <p class="muted">Open source · MIT</p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
